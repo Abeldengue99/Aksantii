@@ -1,0 +1,14 @@
+Options -Indexes
+RewriteEngine On
+
+# Código da aplicação e templates são servidos apenas através do front controller.
+RewriteRule ^(?:backend|frontend)(?:/|$) - [F,L,NC]
+
+# Publish the generated production sitemap from the root URL.
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+RewriteRule ^ index.php [QSA,L]

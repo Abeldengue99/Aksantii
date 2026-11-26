@@ -1,0 +1,40 @@
+<?php
+declare(strict_types=1);
+
+// Copie para local.php e ajuste a ligação PostgreSQL dos ambientes locais.
+return [
+    'update' => [
+        'database' => [
+            'host' => '127.0.0.1',
+            'port' => '5432',
+            'name' => 'Aksantii_db',
+            'user' => 'postgres',
+            'password' => '',
+            'sslmode' => 'prefer',
+        ],
+    ],
+    'production' => [
+        'database' => [
+            'host' => 'hostname-do-postgresql-de-producao',
+            'port' => '5432',
+            'name' => 'Aksantii_db',
+            'user' => 'aksanti',
+            'password' => '',
+            'sslmode' => 'require',
+        ],
+    ],
+    'mail' => [
+        'host' => '',
+        'port' => null,
+        'encryption' => '',
+        'username' => '',
+        'password' => '',
+        'from' => '',
+        'from_name' => 'Aksanti Investimentos',
+    ],
+    'translation' => [
+        'provider' => 'deepl',
+        'api_key' => '',
+        'endpoint' => 'https://api-free.deepl.com/v2/translate',
+    ],
+];
